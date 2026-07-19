@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1730">
+<title>Trishul Investment | SEBI Registered Mutual Fund Distributor</title>
+<meta name="description" content="Trishul Investment is a AMFI registered Mutual Fund Distributor helping individuals and families build wealth through personalized, goal-based investment planning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230a1730'/%3E%3Cpath d='M12 6 L12 16 Q12 20 16 22 M28 6 L28 16 Q28 20 24 22 M20 4 L20 32 M13 18 L27 18' stroke='%23d4af37' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#060e1f; --navy-900:#0a1730; --navy-800:#0f2247; --navy-700:#17305e; --navy-600:#1e3a6e;
+  --blue-600:#1d4ed8; --blue-500:#2f6fed; --blue-glow:#4d8bff;
+  --gold-600:#b8901f; --gold-500:#d4af37; --gold-400:#e6c761; --gold-100:#faf3e0;
+  --white:#ffffff; --off-white:#f7f8fb; --ink:#0f1a2e;
+  --gray-700:#3d4a5f; --gray-500:#6b7688; --gray-300:#c4cbd6; --gray-100:#eef1f6;
+  --radius-sm:8px; --radius-md:16px; --radius-lg:24px;
+  --transition:0.35s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--off-white);line-height:1.6;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.2;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;border:none;background:none;cursor:pointer;}
+.icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;}
+section[id]{scroll-margin-top:90px;}
+section{padding:100px 0;position:relative;}
+.section-tag{display:inline-block;padding:6px 16px;background:var(--gold-100);color:var(--gold-600);border-radius:20px;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
+.section-header{text-align:center;max-width:700px;margin:0 auto 60px;}
+.section-header h2{font-size:clamp(2rem,4vw,2.75rem);margin-bottom:16px;color:var(--navy-900);}
+.section-header p{color:var(--gray-500);font-size:1.08rem;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;border-radius:50px;font-weight:600;font-size:.95rem;cursor:pointer;transition:var(--transition);border:2px solid transparent;white-space:nowrap;}
+.btn-gold{background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--navy-950);box-shadow:0 8px 24px rgba(212,175,55,.35);}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(212,175,55,.45);}
+.btn-outline{border-color:rgba(255,255,255,.4);color:var(--white);}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:var(--white);transform:translateY(-3px);}
+.btn-navy{background:var(--navy-900);color:var(--white);}
+.btn-navy:hover{background:var(--navy-800);transform:translateY(-3px);}
+.btn-whatsapp{background:linear-gradient(135deg,#2fce6a,#1fa855);color:var(--white);}
+.btn-whatsapp:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(37,211,102,.4);}
+
+/* Navbar */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:22px 0;transition:var(--transition);}
+.navbar.scrolled{background:rgba(6,14,31,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:14px 0;box-shadow:0 4px 30px rgba(0,0,0,.2);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--white);letter-spacing:.3px;}
+.logo .icon{width:36px;height:36px;stroke:var(--gold-400);stroke-width:1.6;}
+.logo-sub{display:block;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:2px;color:var(--gray-300);text-transform:uppercase;margin-top:2px;}
+.nav-links{display:flex;gap:34px;align-items:center;}
+.nav-links a{color:rgba(255,255,255,.85);font-size:.94rem;font-weight:500;transition:var(--transition);position:relative;padding-bottom:4px;}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--gold-400);transition:var(--transition);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a:hover{color:var(--white);}
+.nav-right{display:flex;align-items:center;gap:22px;}
+.menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;width:26px;z-index:1002;}
+.menu-toggle span{height:2px;background:var(--white);border-radius:2px;transition:var(--transition);}
+
+/* Mobile menu */
+.overlay{position:fixed;inset:0;background:rgba(3,8,18,.6);z-index:1000;opacity:0;visibility:hidden;transition:var(--transition);}
+.overlay.active{opacity:1;visibility:visible;}
+.mobile-menu{position:fixed;top:0;right:-100%;width:82%;max-width:340px;height:100vh;background:var(--navy-950);z-index:1001;transition:right .45s cubic-bezier(.4,0,.2,1);padding:36px 30px;display:flex;flex-direction:column;gap:6px;box-shadow:-10px 0 50px rgba(0,0,0,.35);}
+.mobile-menu.active{right:0;}
+.mobile-menu .close-btn{align-self:flex-end;cursor:pointer;color:var(--white);margin-bottom:24px;}
+.mobile-menu a{color:var(--white);font-size:1.08rem;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08);}
+.mobile-menu .btn{margin-top:20px;justify-content:center;}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;background:radial-gradient(ellipse 120% 80% at 50% -10%,var(--navy-800),var(--navy-950));position:relative;overflow:hidden;padding-top:110px;}
+.hero-blob-1,.hero-blob-2{position:absolute;border-radius:50%;filter:blur(95px);pointer-events:none;}
+.hero-blob-1{width:520px;height:520px;background:var(--blue-600);opacity:.32;top:-160px;left:-120px;animation:float1 11s ease-in-out infinite;}
+.hero-blob-2{width:440px;height:440px;background:var(--gold-500);opacity:.2;bottom:-140px;right:-100px;animation:float2 13s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(50px,35px);}}
+@keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(-35px,-45px);}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:920px;margin:0 auto;padding:0 24px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;border:1px solid rgba(212,175,55,.4);border-radius:50px;color:var(--gold-400);font-size:.83rem;font-weight:600;letter-spacing:.5px;margin-bottom:30px;}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-400);}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4rem);color:var(--white);margin-bottom:4px;}
+#hero-rotate{color:var(--gold-400);transition:opacity .4s ease;display:inline-block;}
+.hero p.lead{font-size:1.15rem;color:var(--gray-300);max-width:600px;margin:26px auto 42px;}
+.hero-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:64px;}
+.hero-trust{display:flex;justify-content:center;gap:52px;flex-wrap:wrap;padding-top:42px;border-top:1px solid rgba(255,255,255,.1);}
+.trust-stat{text-align:center;}
+.trust-stat .num{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:700;color:var(--white);}
+.trust-stat .num .g{color:var(--gold-400);}
+.trust-stat .label{font-size:.83rem;color:var(--gray-300);margin-top:4px;}
+.scroll-indicator{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.45);animation:bounce 2.2s infinite;z-index:2;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(9px);}}
+
+/* Personas */
+.personas{background:var(--white);}
+.persona-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+.persona-card{background:var(--off-white);border-radius:var(--radius-md);padding:34px 22px;text-align:center;transition:var(--transition);border:2px solid transparent;cursor:default;}
+.persona-card:hover{transform:translateY(-8px);border-color:var(--gold-400);box-shadow:0 22px 44px rgba(10,23,48,.12);background:var(--white);}
+.persona-icon{width:58px;height:58px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy-800),var(--navy-600));border-radius:16px;color:var(--gold-400);}
+.persona-card h3{font-size:1.02rem;margin-bottom:10px;color:var(--navy-900);}
+.persona-card p{font-size:.86rem;color:var(--gray-500);}
+
+/* Services */
+.services{background:var(--gray-100);}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.service-card{background:var(--white);padding:34px 26px;border-radius:var(--radius-md);transition:var(--transition);box-shadow:0 2px 14px rgba(10,23,48,.05);}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(10,23,48,.1);}
+.service-icon{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--gold-400),var(--gold-600));display:flex;align-items:center;justify-content:center;color:var(--navy-950);margin-bottom:20px;}
+.service-card h3{font-size:1.1rem;margin-bottom:10px;color:var(--navy-900);}
+.service-card p{color:var(--gray-500);font-size:.9rem;}
+
+/* About / Advisor */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center;}
+.advisor-card{background:linear-gradient(160deg,var(--navy-900),var(--navy-700));border-radius:var(--radius-lg);padding:42px;color:var(--white);position:relative;overflow:hidden;}
+.advisor-card::before{content:'';position:absolute;width:260px;height:260px;background:var(--gold-500);opacity:.12;border-radius:50%;top:-100px;right:-100px;filter:blur(40px);}
+.advisor-photo{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--gold-400),var(--gold-600));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:700;color:var(--navy-950);margin-bottom:24px;position:relative;z-index:1;}
+.advisor-card h3{color:var(--white);font-size:1.35rem;margin-bottom:4px;position:relative;z-index:1;}
+.advisor-card .role{color:var(--gold-400);font-size:.88rem;margin-bottom:26px;position:relative;z-index:1;}
+.credential-list{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;}
+.credential-item{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--gray-300);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1);}
+.credential-item .icon{width:18px;height:18px;color:var(--gold-400);flex-shrink:0;}
+.about-text h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:20px;color:var(--navy-900);}
+.about-text>p{color:var(--gray-500);margin-bottom:30px;font-size:1.03rem;}
+.why-list{display:grid;gap:20px;}
+.why-item{display:flex;gap:16px;align-items:flex-start;}
+.why-icon{width:42px;height:42px;border-radius:11px;background:var(--gold-100);color:var(--gold-600);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.why-icon .icon{width:20px;height:20px;}
+.why-item h4{font-size:1rem;margin-bottom:4px;color:var(--navy-900);font-family:'Inter',sans-serif;font-weight:700;}
+.why-item p{font-size:.87rem;color:var(--gray-500);}
+
+/* Process */
+.process{background:var(--navy-950);color:var(--white);position:relative;overflow:hidden;}
+.process::before{content:'';position:absolute;width:400px;height:400px;background:var(--blue-600);opacity:.15;border-radius:50%;top:-100px;left:50%;transform:translateX(-50%);filter:blur(100px);}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;}
+.process-grid::before{content:'';position:absolute;top:34px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--gold-500) 0 8px,transparent 8px 16px);}
+.process-step{text-align:center;position:relative;z-index:2;}
+.step-num{width:70px;height:70px;border-radius:50%;background:var(--navy-800);border:2px solid var(--gold-500);display:flex;align-items:center;justify-content:center;color:var(--gold-400);margin:0 auto 22px;}
+.step-num .icon{width:26px;height:26px;}
+.process-step h3{font-size:1.08rem;margin-bottom:10px;}
+.process-step p{font-size:.87rem;color:var(--gray-300);}
+
+/* Testimonials */
+.testimonials{background:var(--gray-100);}
+.testimonial-track{position:relative;max-width:800px;margin:0 auto;min-height:260px;}
+.testimonial-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease;text-align:center;background:var(--white);border-radius:var(--radius-lg);padding:48px;box-shadow:0 10px 44px rgba(10,23,48,.08);}
+.testimonial-slide.active{opacity:1;visibility:visible;position:relative;}
+.stars{color:var(--gold-500);margin-bottom:20px;display:flex;justify-content:center;gap:4px;}
+.stars .icon{width:18px;height:18px;fill:var(--gold-500);stroke:var(--gold-500);}
+.testimonial-slide p.quote{font-size:1.12rem;font-style:italic;color:var(--navy-800);margin-bottom:24px;line-height:1.75;}
+.testi-author{display:flex;align-items:center;justify-content:center;gap:14px;}
+.testi-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--navy-700),var(--navy-900));color:var(--gold-400);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Playfair Display',serif;}
+.testi-author .name{font-weight:700;color:var(--navy-900);font-size:.95rem;}
+.testi-author .role{font-size:.8rem;color:var(--gray-500);}
+.testi-dots{display:flex;justify-content:center;gap:10px;margin-top:32px;}
+.testi-dot{width:10px;height:10px;border-radius:50%;background:var(--gray-300);cursor:pointer;transition:var(--transition);}
+.testi-dot.active{background:var(--gold-500);width:28px;border-radius:6px;}
+
+/* Blog */
+.blog{background:var(--white);}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.blog-card{border-radius:var(--radius-md);overflow:hidden;box-shadow:0 2px 18px rgba(10,23,48,.06);transition:var(--transition);}
+.blog-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(10,23,48,.12);}
+.blog-img{height:170px;background:linear-gradient(135deg,var(--navy-700),var(--navy-900));position:relative;display:flex;align-items:center;justify-content:center;}
+.blog-img .icon{width:42px;height:42px;color:rgba(212,175,55,.55);stroke-width:1.4;}
+.blog-tag{position:absolute;top:16px;left:16px;background:var(--gold-500);color:var(--navy-950);font-size:.7rem;font-weight:700;padding:5px 13px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+.blog-body{padding:26px;}
+.blog-body .meta{font-size:.77rem;color:var(--gray-500);margin-bottom:10px;}
+.blog-body h3{font-size:1.08rem;margin-bottom:10px;color:var(--navy-900);line-height:1.4;}
+.blog-body p{font-size:.87rem;color:var(--gray-500);margin-bottom:18px;}
+.blog-read{font-size:.85rem;font-weight:700;color:var(--gold-600);display:inline-flex;align-items:center;gap:6px;}
+.blog-read .icon{width:15px;height:15px;transition:var(--transition);}
+.blog-card:hover .blog-read .icon{transform:translateX(4px);}
+
+/* FAQ */
+.faq{background:var(--gray-100);}
+.faq-container{max-width:780px;margin:0 auto;}
+.faq-item{background:var(--white);border-radius:var(--radius-sm);margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px rgba(10,23,48,.04);}
+.faq-question{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;cursor:pointer;font-weight:600;color:var(--navy-900);gap:16px;}
+.faq-question .icon{transition:transform .3s ease;color:var(--gold-500);flex-shrink:0;}
+.faq-item.active .faq-question .icon{transform:rotate(45deg);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-answer-inner{padding:0 26px 22px;color:var(--gray-500);font-size:.92rem;line-height:1.75;}
+.faq-item.active .faq-answer{max-height:400px;}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));text-align:center;color:var(--white);position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;width:500px;height:500px;background:var(--gold-500);opacity:.1;border-radius:50%;bottom:-250px;left:50%;transform:translateX(-50%);filter:blur(80px);}
+.cta-section .container{position:relative;z-index:1;}
+.cta-section h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:18px;}
+.cta-section p{color:var(--gray-300);max-width:560px;margin:0 auto 38px;font-size:1.05rem;}
+.cta-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+
+/* Footer */
+footer{background:var(--navy-950);color:var(--gray-300);padding:80px 0 0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.08);}
+.footer-brand .logo{color:var(--white);margin-bottom:18px;}
+.footer-brand>p{font-size:.89rem;line-height:1.75;margin-bottom:22px;color:var(--gray-300);max-width:320px;}
+.social-row{display:flex;gap:12px;}
+.social-row a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:var(--transition);font-size:.82rem;font-weight:700;color:var(--white);}
+.social-row a:hover{background:var(--gold-500);color:var(--navy-950);transform:translateY(-3px);}
+.footer-col h4{color:var(--white);font-family:'Inter',sans-serif;font-size:1rem;margin-bottom:22px;}
+.footer-col ul{display:flex;flex-direction:column;gap:13px;}
+.footer-col a{font-size:.88rem;color:var(--gray-300);transition:var(--transition);}
+.footer-col a:hover{color:var(--gold-400);padding-left:4px;}
+.footer-contact li{display:flex;gap:10px;font-size:.87rem;margin-bottom:15px;align-items:flex-start;}
+.footer-contact .icon{width:17px;height:17px;color:var(--gold-400);flex-shrink:0;margin-top:2px;}
+.footer-bottom{padding:26px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;}
+.disclaimer{background:rgba(255,255,255,.03);padding:22px 24px;font-size:.78rem;color:var(--gray-500);text-align:center;line-height:1.7;max-width:1200px;margin:0 auto;}
+
+/* WhatsApp float */
+.whatsapp-float{position:fixed;bottom:28px;right:28px;width:60px;height:60px;background:linear-gradient(135deg,#2fce6a,#1fa855);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(31,168,85,.45);z-index:999;color:#fff;}
+.whatsapp-float .icon{width:28px;height:28px;stroke-width:2;}
+.whatsapp-float::before{content:'';position:absolute;inset:0;border-radius:50%;background:#1fa855;animation:pulse-ring 2.2s infinite;z-index:-1;}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.9);opacity:0;}}
+
+/* Responsive */
+@media (max-width:1024px){
+  .persona-grid{grid-template-columns:repeat(3,1fr);}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .about-grid{grid-template-columns:1fr;gap:50px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .process-grid{grid-template-columns:repeat(2,1fr);gap:50px 32px;}
+  .process-grid::before{display:none;}
+  .blog-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:860px){
+  .nav-links{display:none;}
+  .nav-right .btn{display:none;}
+  .menu-toggle{display:flex;}
+}
+@media (max-width:768px){
+  .persona-grid{grid-template-columns:repeat(2,1fr);}
+  .services-grid{grid-template-columns:1fr;}
+  .blog-grid{grid-template-columns:1fr;}
+  .hero-trust{gap:30px;}
+  section{padding:72px 0;}
+  .cta-section h2 br, .hero h1 br{display:none;}
+}
+@media (max-width:480px){
+  .persona-grid{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;width:100%;}
+  .hero-btns .btn{width:100%;justify-content:center;}
+  .footer-grid{grid-template-columns:1fr;gap:38px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .testimonial-slide{padding:32px 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg style="display:none">
+  <symbol id="i-trident" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6 L12 16 Q12 20 16 22"/><path d="M28 6 L28 16 Q28 20 24 22"/><line x1="20" y1="4" x2="20" y2="32"/><line x1="13" y1="18" x2="27" y2="18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11L12 4l8 7"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><rect x="8" y="7" width="2.3" height="2.3"/><rect x="13.7" y="7" width="2.3" height="2.3"/><rect x="8" y="12" width="2.3" height="2.3"/><rect x="13.7" y="12" width="2.3" height="2.3"/><line x1="10" y1="21" x2="10" y2="17"/><line x1="14" y1="21" x2="14" y2="17"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/><line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/><line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><line x1="22" y1="9" x2="22" y2="15"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 3 21 8.5 12 14 3 8.5"/><polyline points="3 14.5 12 20 21 14.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14.3-5"/><polyline points="18 3 18.3 7 14.3 6.7"/><path d="M20 12a8 8 0 0 1-14.3 5"/><polyline points="6 21 5.7 17 9.7 17.3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><polyline points="8.5 12 11 14.5 15.5 9.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="15" y2="15"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5l1.5-2.5 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 14.7 8.6 22 9.2 16.5 13.9 18.2 21 12 17.1 5.8 21 7.5 13.9 2 9.2 9.3 8.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-4.8 7.6 8.5 8.5 0 0 1-8.9-.9L3 21l1.9-4.3a8.5 8.5 0 0 1-.9-8.9A8.38 8.38 0 0 1 11.6 3h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+</svg>
+
+<!-- Overlay + Mobile Menu -->
+<div class="overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <svg class="icon close-btn" id="closeMenu"><use href="#i-close"/></svg>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#who-we-serve">Who We Serve</a>
+  <a href="#blog">Insights</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-gold">Book Consultation</a>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <svg class="icon"><use href="#i-trident"/></svg>
+      <span>Trishul Investment<span class="logo-sub">Wealth &amp; Investment Advisory</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#who-we-serve">Who We Serve</a>
+      <a href="#blog">Insights</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-gold">Book Consultation</a>
+      <div class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="dot"></span> AMFI Registered Mutual Fund Distributor</div>
+    <h1>Helping You <span id="hero-rotate">Build Lasting Wealth</span></h1>
+    <p class="lead">Trishul Investment brings clarity, discipline, and personal attention to your financial journey — through goal-based mutual fund investing built entirely around you.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-gold"><svg class="icon" style="width:18px;height:18px"><use href="#i-chat"/></svg>Start Your Wealth Journey</a>
+      <a href="#services" class="btn btn-outline">Explore Our Services</a>
+    </div>
+<!--    <div class="hero-trust">-->
+<!--      <div class="trust-stat"><div class="num"><span class="count-up" data-target="12">0</span><span class="g">+</span></div><div class="label">Years of Experience</div></div>-->
+<!--      <div class="trust-stat"><div class="num"><span class="count-up" data-target="750">0</span><span class="g">+</span></div><div class="label">Investors Guided</div></div>-->
+<!--      <div class="trust-stat"><div class="num">₹<span class="count-up" data-target="75">0</span><span class="g"> Cr+</span></div><div class="label">Assets Under Advisory</div></div>-->
+<!--      <div class="trust-stat"><div class="num"><span class="count-up" data-target="98">0</span><span class="g">%</span></div><div class="label">Client Retention</div></div>-->
+<!--    </div>-->
+  </div>
+  <svg class="icon scroll-indicator" style="width:26px;height:26px"><use href="#i-arrow" transform="rotate(90 12 12)"/></svg>
+</section>
+
+<!-- Who We Serve -->
+<section class="personas" id="who-we-serve">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Who We Serve</span>
+      <h2>Tailored for Every Stage of Life</h2>
+      <p>Whatever season of life you're in, we build a plan that fits it — not a generic template.</p>
+    </div>
+    <div class="persona-grid">
+      <div class="persona-card reveal"><div class="persona-icon"><svg class="icon"><use href="#i-trending"/></svg></div><h3>Young Professionals</h3><p>Start smart SIP habits early and let the power of compounding work in your favour.</p></div>
+      <div class="persona-card reveal"><div class="persona-icon"><svg class="icon"><use href="#i-home"/></svg></div><h3>Growing Families</h3><p>Plan for your child's education, a new home, and long-term family security.</p></div>
+      <div class="persona-card reveal"><div class="persona-icon"><svg class="icon"><use href="#i-building"/></svg></div><h3>Business Owners</h3><p>Balance business growth with personal wealth through tax-efficient investing.</p></div>
+      <div class="persona-card reveal"><div class="persona-icon"><svg class="icon"><use href="#i-sun"/></svg></div><h3>Pre-Retirees &amp; Retirees</h3><p>Transition into retirement with steady income plans and capital preservation.</p></div>
+      <div class="persona-card reveal"><div class="persona-icon"><svg class="icon"><use href="#i-globe"/></svg></div><h3>NRI Investors</h3><p>Invest in India from anywhere with full regulatory compliance and remote support.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">What We Offer</span>
+      <h2>Comprehensive Wealth Management Services</h2>
+      <p>End-to-end mutual fund advisory built around clear, measurable financial goals.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon"><svg class="icon"><use href="#i-trending"/></svg></div><h3>SIP Planning &amp; Advisory</h3><p>Disciplined, automated investing designed around your income and timeline.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg class="icon"><use href="#i-target"/></svg></div><h3>Retirement Planning</h3><p>Build a corpus that lets you retire on your own terms, without compromise.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg class="icon"><use href="#i-grad"/></svg></div><h3>Child's Future Planning</h3><p>Education and marriage goals mapped out years ahead, inflation-adjusted.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg class="icon"><use href="#i-percent"/></svg></div><h3>Tax-Saving Investments</h3><p>ELSS and other tax-efficient instruments that also build long-term wealth.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg class="icon"><use href="#i-layers"/></svg></div><h3>Goal-Based Wealth Management</h3><p>Every rupee invested is mapped to a specific, named life goal.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg class="icon"><use href="#i-refresh"/></svg></div><h3>Portfolio Review &amp; Rebalancing</h3><p>Regular check-ins to keep your portfolio aligned as markets and life change.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg class="icon"><use href="#i-globe"/></svg></div><h3>NRI Investment Services</h3><p>Compliant, remote-friendly investing support for Indians living abroad.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg class="icon"><use href="#i-shield"/></svg></div><h3>Insurance-Linked Planning</h3><p>Protection strategies that complement — not compete with — your investments.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- About / Advisor -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="advisor-card reveal">
+      <div class="advisor-photo">TI</div>
+      <h3> Likesh ML </h3>
+      <div class="role">Founder &amp; Principal Advisor</div>
+      <div class="credential-list">
+        <div class="credential-item"><svg class="icon"><use href="#i-check"/></svg>SEBI Regulated Mutual Fund Distributor</div>
+        <div class="credential-item"><svg class="icon"><use href="#i-check"/></svg>AMFI Registered — ARN: 3,28,550 </div>
+        <div class="credential-item"><svg class="icon"><use href="#i-check"/></svg>NISM Certified in Mutual Fund Distribution</div>
+        <div class="credential-item"><svg class="icon"><use href="#i-check"/></svg>20+ Happy Families</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag">About Trishul Investment</span>
+      <h2>Wealth Advice Built on Trust, Not Just Transactions</h2>
+      <p>Trishul Investment was founded on a simple belief — that good financial advice should be personal, transparent, and free of jargon. We work with individuals, families, and business owners to turn ambiguous financial goals into clear, actionable investment plans.</p>
+      <div class="why-list">
+        <div class="why-item"><div class="why-icon"><svg class="icon"><use href="#i-target"/></svg></div><div><h4>Personalized, Goal-First Approach</h4><p>No off-the-shelf portfolios — every plan starts with your specific goals.</p></div></div>
+        <div class="why-item"><div class="why-icon"><svg class="icon"><use href="#i-check"/></svg></div><div><h4>100% Transparent, No Hidden Charges</h4><p>You always know exactly how your money is invested and why.</p></div></div>
+        <div class="why-item"><div class="why-icon"><svg class="icon"><use href="#i-shield"/></svg></div><div><h4>SEBI &amp; AMFI Regulated Practice</h4><p>Fully compliant advisory, operating within a regulated framework.</p></div></div>
+        <div class="why-item"><div class="why-icon"><svg class="icon"><use href="#i-refresh"/></svg></div><div><h4>Ongoing Portfolio Monitoring</h4><p>We stay engaged well beyond the first investment.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag" style="background:rgba(212,175,55,.15);color:var(--gold-400)">How It Works</span>
+      <h2 style="color:#fff">A Simple, Guided Process</h2>
+      <p style="color:var(--gray-300)">From first conversation to ongoing review — here's what working together looks like.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal"><div class="step-num"><svg class="icon"><use href="#i-calendar"/></svg></div><h3>1. Free Consultation</h3><p>Share your goals, income, and risk appetite in a no-obligation conversation.</p></div>
+      <div class="process-step reveal"><div class="step-num"><svg class="icon"><use href="#i-clipboard"/></svg></div><h3>2. Goal &amp; Risk Assessment</h3><p>We map your financial situation and risk tolerance to clear objectives.</p></div>
+      <div class="process-step reveal"><div class="step-num"><svg class="icon"><use href="#i-layers"/></svg></div><h3>3. Portfolio Design</h3><p>A curated mix of mutual funds aligned to your goals and timeline.</p></div>
+      <div class="process-step reveal"><div class="step-num"><svg class="icon"><use href="#i-refresh"/></svg></div><h3>4. Ongoing Review</h3><p>Regular check-ins to keep your portfolio on track as life changes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Client Voices</span>
+      <h2>Trusted by Investors Like You</h2>
+      <p>Replace these with real client stories before publishing.</p>
+    </div>
+    <div class="testimonial-track reveal">
+      <div class="testimonial-slide active">
+        <div class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+        <p class="quote">"Starting my SIP with Trishul Investment was one of the best financial decisions I've made. Everything was explained in a way that finally made sense to me."</p>
+        <div class="testi-author"><div class="testi-avatar">A</div><div><div class="name">Anita R.</div><div class="role">Software Professional</div></div></div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+        <p class="quote">"As a business owner, I needed someone who understood both growth and tax planning. Trishul Investment delivered on both fronts, consistently."</p>
+        <div class="testi-author"><div class="testi-avatar">R</div><div><div class="name">Rajesh M.</div><div class="role">Business Owner</div></div></div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+        <p class="quote">"As a young investor, I wasn't sure where to start. After our session, I finally have a clear investment strategy and feel confident about building long-term wealth."</p>
+        <div class="testi-author"><div class="testi-avatar">S</div><div><div class="name">Sunita K.</div><div class="role">Retired Educator</div></div></div>
+      </div>
+    </div>
+    <div class="testi-dots">
+      <div class="testi-dot active" data-i="0"></div>
+      <div class="testi-dot" data-i="1"></div>
+      <div class="testi-dot" data-i="2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog -->
+<section class="blog" id="blog">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Insights</span>
+      <h2>Financial Perspectives Worth Your Time</h2>
+      <p>Practical, jargon-free reading on building and protecting your wealth.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal"><div class="blog-img"><span class="blog-tag">Investing Basics</span><svg class="icon"><use href="#i-file"/></svg></div><div class="blog-body"><div class="meta">6 min read</div><h3>Why SIP Is the Smartest Way to Build Long-Term Wealth</h3><p>How consistency and compounding quietly outperform market timing.</p><a href="#" class="blog-read">Read More<svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="blog-card reveal"><div class="blog-img"><span class="blog-tag">Tax Planning</span><svg class="icon"><use href="#i-file"/></svg></div><div class="blog-body"><div class="meta">5 min read</div><h3>ELSS vs PPF: Which Tax-Saving Option Fits You?</h3><p>Comparing liquidity, returns, and lock-in across popular options.</p><a href="#" class="blog-read">Read More<svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="blog-card reveal"><div class="blog-img"><span class="blog-tag">Retirement</span><svg class="icon"><use href="#i-file"/></svg></div><div class="blog-body"><div class="meta">7 min read</div><h3>How Much Do You Really Need to Retire Comfortably?</h3><p>A practical framework for estimating your retirement number.</p><a href="#" class="blog-read">Read More<svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">FAQ</span>
+      <h2>Questions Investors Often Ask</h2>
+      <p>Can't find what you're looking for? Reach out directly.</p>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item reveal">
+        <div class="faq-question">What exactly does a Mutual Fund Distributor do?<svg class="icon"><use href="#i-plus"/></svg></div>
+        <div class="faq-answer"><div class="faq-answer-inner">A Mutual Fund Distributor helps you select and invest in mutual fund schemes suited to your goals. Trishul Investment is registered with SEBI and AMFI, operating within a fully regulated framework for fund distribution.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">Is my money safe with Trishul Investment?<svg class="icon"><use href="#i-plus"/></svg></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. Your investments are held directly with the respective fund houses and registrars — Trishul Investment never holds your money directly, ensuring your funds stay secure and fully in your name.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">What is the minimum amount to start a SIP?<svg class="icon"><use href="#i-plus"/></svg></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Many mutual fund schemes allow SIPs starting from as low as ₹500 per month, making it accessible regardless of where you are in your financial journey.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">How does Trishul Investment charge for its services?<svg class="icon"><use href="#i-plus"/></svg></div>
+        <div class="faq-answer"><div class="faq-answer-inner">As an AMFI-registered distributor, we're compensated through a standard trail commission paid by the fund house — there's no separate advisory fee charged directly to you for distribution services.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">Can NRIs invest through Trishul Investment?<svg class="icon"><use href="#i-plus"/></svg></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, NRIs can invest in Indian mutual funds subject to applicable regulations. We guide you through the compliance and documentation needed to invest remotely.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">How often will my portfolio be reviewed?<svg class="icon"><use href="#i-plus"/></svg></div>
+        <div class="faq-answer"><div class="faq-answer-inner">We conduct structured reviews periodically, with additional check-ins whenever your goals, income, or major life circumstances change.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">What documents do I need to start investing?<svg class="icon"><use href="#i-plus"/></svg></div>
+        <div class="faq-answer"><div class="faq-answer-inner">You'll typically need PAN, Aadhaar, a cancelled cheque or bank statement, and a passport-size photo to complete your KYC and begin investing.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <h2 class="reveal">Ready to Take Control of Your Financial Future?</h2>
+    <p class="reveal">Book a free, no-obligation consultation and take the first step toward a clearer financial plan.</p>
+    <div class="cta-btns reveal">
+<!--      <a href="mailto:hello@trishulinvestment.in" class="btn btn-gold"><svg class="icon" style="width:18px;height:18px"><use href="#i-mail"/></svg>Book a Free Consultation</a>-->
+      <a href="https://wa.me/919686530089?text=Hi%20Trishul%20Investment%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services" target="_blank" rel="noopener" class="btn btn-whatsapp"><svg class="icon" style="width:18px;height:18px"><use href="#i-chat"/></svg>Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo"><svg class="icon"><use href="#i-trident"/></svg>Trishul Investment</a>
+        <p>Personalized, goal-based mutual fund advisory built on transparency and long-term trust.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="X / Twitter">X</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#who-we-serve">Who We Serve</a></li>
+          <li><a href="#blog">Insights</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">SIP Planning</a></li>
+          <li><a href="#services">Retirement Planning</a></li>
+          <li><a href="#services">Tax-Saving Investments</a></li>
+          <li><a href="#services">NRI Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><svg class="icon"><use href="#i-phone"/></svg>+91 96865 30089</li>
+          <li><svg class="icon"><use href="#i-mail"/></svg>likesh.ml1998@gmail.com</li>
+          <li><svg class="icon"><use href="#i-pin"/></svg> DLF Begur, Bengaluru</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Trishul Investment. All rights reserved.</span>
+      <span>Designed for modern wealth advisory.</span>
+    </div>
+  </div>
+  <div class="disclaimer">Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully before investing. Past performance is not indicative of future returns. Trishul Investment is an AMFI-registered Mutual Fund Distributor (ARN: [XXXXXX]) and does not provide investment advisory services beyond fund distribution unless separately registered as an Investment Adviser with SEBI.</div>
+</footer>
+
+<a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat on WhatsApp"><svg class="icon"><use href="#i-chat"/></svg></a>
+
+<script>
+// Mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const closeMenu = document.getElementById('closeMenu');
+const overlay = document.getElementById('overlay');
+function openMenu(){ mobileMenu.classList.add('active'); overlay.classList.add('active'); }
+function closeMenuFn(){ mobileMenu.classList.remove('active'); overlay.classList.remove('active'); }
+menuToggle.addEventListener('click', openMenu);
+closeMenu.addEventListener('click', closeMenuFn);
+overlay.addEventListener('click', closeMenuFn);
+document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', closeMenuFn));
+
+// Navbar scroll state
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 40) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+// Rotating hero text
+const heroWords = ["Build Lasting Wealth","Plan a Secure Retirement","Fund Your Child's Future","Achieve Financial Freedom","Grow Your Legacy"];
+let heroIdx = 0;
+const heroEl = document.getElementById('hero-rotate');
+setInterval(() => {
+  heroEl.style.opacity = 0;
+  setTimeout(() => {
+    heroIdx = (heroIdx + 1) % heroWords.length;
+    heroEl.textContent = heroWords[heroIdx];
+    heroEl.style.opacity = 1;
+  }, 400);
+}, 3000);
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.13 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Count-up stats
+let counted = false;
+const statSection = document.querySelector('.hero-trust');
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting && !counted){
+      counted = true;
+      document.querySelectorAll('.count-up').forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        let cur = 0;
+        const step = Math.max(target/60, 0.5);
+        (function tick(){
+          cur += step;
+          if(cur < target){ el.textContent = Math.floor(cur); requestAnimationFrame(tick); }
+          else { el.textContent = target; }
+        })();
+      });
+    }
+  });
+}, { threshold: 0.4 });
+if(statSection) countObserver.observe(statSection);
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-question').addEventListener('click', () => {
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    if(!isActive) item.classList.add('active');
+  });
+});
+
+// Testimonial carousel
+const testiSlides = document.querySelectorAll('.testimonial-slide');
+const testiDots = document.querySelectorAll('.testi-dot');
+let testiIdx = 0;
+function showTesti(i){
+  testiSlides.forEach(s => s.classList.remove('active'));
+  testiDots.forEach(d => d.classList.remove('active'));
+  testiSlides[i].classList.add('active');
+  testiDots[i].classList.add('active');
+  testiIdx = i;
+}
+testiDots.forEach((dot,i) => dot.addEventListener('click', () => showTesti(i)));
+setInterval(() => showTesti((testiIdx + 1) % testiSlides.length), 5000);
+</script>
+</body>
+</html>
